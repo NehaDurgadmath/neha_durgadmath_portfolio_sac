@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha Durgadmath | SAP Analytics Cloud Planning Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#03050b;
+      --panel:#0a0f1f;
+      --panel2:#0f172a;
+      --text:#eef4ff;
+      --muted:#9aa8c7;
+      --line:rgba(148,163,184,.22);
+      --cyan:#22d3ee;
+      --blue:#60a5fa;
+      --violet:#8b5cf6;
+      --green:#34d399;
+      --amber:#fbbf24;
+      --red:#fb7185;
+      --shadow:0 24px 80px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    .video-bg{
+      position:fixed; inset:0; z-index:-4; overflow:hidden; background:#02030a;
+    }
+    .video-bg video{
+      width:100%; height:100%; object-fit:cover; opacity:.32; filter:contrast(1.25) saturate(1.05);
+    }
+    .video-bg::after{
+      content:""; position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(34,211,238,.13), transparent 34%),
+        radial-gradient(circle at 78% 8%, rgba(139,92,246,.13), transparent 30%),
+        radial-gradient(circle at 65% 78%, rgba(52,211,153,.08), transparent 35%),
+        linear-gradient(180deg, rgba(3,5,11,.65), rgba(3,5,11,.94) 55%, #03050b 100%);
+    }
+    .grid-bg{
+      position:fixed; inset:0; z-index:-3; opacity:.17;
+      background-image:
+        linear-gradient(rgba(96,165,250,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,165,250,.25) 1px, transparent 1px);
+      background-size:72px 72px;
+      mask-image:linear-gradient(to bottom, black, transparent 82%);
+    }
+    .noise{
+      position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.08;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+    nav{
+      position:fixed; top:0; left:0; right:0; z-index:50;
+      border-bottom:1px solid var(--line);
+      background:rgba(3,5,11,.78);
+      backdrop-filter:saturate(160%) blur(18px);
+    }
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+    .brand-mark{
+      width:38px;height:38px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--cyan),var(--violet));
+      color:#020617;font-family:"Space Grotesk";font-weight:800;
+      box-shadow:0 0 34px rgba(34,211,238,.24);
+    }
+    .nav-links{display:flex;gap:24px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--cyan)}
+    .nav-cta{
+      padding:10px 16px;border:1px solid rgba(34,211,238,.45);border-radius:999px;color:var(--cyan);
+      background:rgba(34,211,238,.06);font-size:13px;font-weight:700;
+    }
+
+    .hero{min-height:100vh;display:grid;align-items:center;padding:130px 0 76px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center}
+    .eyebrow{
+      font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);
+      display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+    }
+    .eyebrow::before{content:"";width:34px;height:1px;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+    h1{
+      font-family:"Space Grotesk";font-size:clamp(48px,8vw,92px);line-height:.94;letter-spacing:-.07em;margin-bottom:22px;
+    }
+    .grad{background:linear-gradient(135deg,#fff 15%,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-text{font-size:18px;color:#c9d6f2;max-width:720px;margin-bottom:28px}
+    .hero-text strong{color:white}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+    .chip{
+      border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:rgba(15,23,42,.68);
+      color:#d9e5ff;font-size:13px;font-weight:700;
+    }
+    .chip.cyan{border-color:rgba(34,211,238,.38);color:#a5f3fc;background:rgba(34,211,238,.07)}
+    .chip.green{border-color:rgba(52,211,153,.38);color:#bbf7d0;background:rgba(52,211,153,.07)}
+    .chip.violet{border-color:rgba(139,92,246,.45);color:#ddd6fe;background:rgba(139,92,246,.09)}
+    .actions{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:14px 18px;font-weight:800;font-size:14px;
+      border:1px solid var(--line);background:rgba(15,23,42,.62);transition:.22s ease;
+    }
+    .btn:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45)}
+    .btn.primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#020617;border:0;box-shadow:0 18px 50px rgba(34,211,238,.22)}
+
+    .hero-card{
+      border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(15,23,42,.82),rgba(3,7,18,.82));
+      box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";position:absolute;inset:-120px -90px auto auto;width:260px;height:260px;border-radius:50%;background:rgba(34,211,238,.18);filter:blur(36px)
+    }
+    .terminal-head{display:flex;gap:8px;margin-bottom:22px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+    .terminal{font-family:"IBM Plex Mono";font-size:13px;color:#b8c7e6;position:relative;z-index:1}
+    .terminal div{margin:10px 0}.terminal .k{color:var(--cyan)}.terminal .v{color:white}.terminal .g{color:var(--green)}
+
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+    .metric{border:1px solid var(--line);border-radius:18px;background:rgba(15,23,42,.58);padding:20px;text-align:center}
+    .metric b{display:block;font-family:"Space Grotesk";font-size:32px;color:white;line-height:1}
+    .metric span{font-family:"IBM Plex Mono";font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+    section{padding:86px 0;border-top:1px solid rgba(148,163,184,.12)}
+    .section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:34px}
+    h2{font-family:"Space Grotesk";font-size:clamp(32px,4vw,54px);letter-spacing:-.04em;line-height:1.02}
+    .section-copy{max-width:560px;color:var(--muted)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{
+      border:1px solid var(--line);border-radius:24px;background:rgba(15,23,42,.62);box-shadow:0 18px 60px rgba(0,0,0,.18);
+      padding:24px;position:relative;overflow:hidden;
+    }
+    .card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(34,211,238,.06),transparent 42%,rgba(139,92,246,.06));pointer-events:none;opacity:.8}
+    .card > *{position:relative;z-index:1}
+    .card h3{font-family:"Space Grotesk";font-size:22px;margin-bottom:10px;letter-spacing:-.02em}
+    .card p,.card li{color:#b9c7e4;font-size:14.5px}
+    .tagline{font-family:"IBM Plex Mono";font-size:12px;color:var(--cyan);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em}
+    ul.clean{list-style:none;display:grid;gap:9px;margin-top:14px}
+    ul.clean li{padding-left:18px;position:relative}
+    ul.clean li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(2,6,23,.55);font-size:13px;color:#dce8ff;font-weight:700}
+    .skill.hot{border-color:rgba(34,211,238,.42);background:rgba(34,211,238,.08);color:#a5f3fc}
+
+    .project-card{min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+    .project-number{font-family:"IBM Plex Mono";color:var(--cyan);font-size:13px;margin-bottom:18px}
+    .project-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .mini{font-family:"IBM Plex Mono";font-size:11px;border:1px solid var(--line);padding:6px 8px;border-radius:999px;color:var(--muted)}
+    .mini.green{color:#bbf7d0;border-color:rgba(52,211,153,.35)}
+    .mini.cyan{color:#a5f3fc;border-color:rgba(34,211,238,.35)}
+
+    .timeline{display:grid;gap:18px}
+    .role{display:grid;grid-template-columns:220px 1fr;gap:22px;border:1px solid var(--line);background:rgba(15,23,42,.58);border-radius:22px;padding:22px}
+    .role-date{font-family:"IBM Plex Mono";font-size:12px;color:var(--cyan)}
+    .role h3{font-family:"Space Grotesk";font-size:24px;margin-bottom:2px}
+    .org{color:var(--violet);font-weight:800;margin-bottom:12px}
+
+    .proof-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .proof{padding:22px;border-radius:22px;border:1px solid rgba(34,211,238,.22);background:rgba(34,211,238,.055)}
+    .proof b{display:block;font-family:"Space Grotesk";font-size:28px;margin-bottom:6px;color:white}
+    .proof span{color:var(--muted);font-size:14px}
+
+    .contact-box{text-align:center;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(15,23,42,.78),rgba(3,7,18,.88));padding:44px;box-shadow:var(--shadow)}
+    .contact-box p{color:var(--muted);max-width:680px;margin:12px auto 26px}
+
+    footer{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid rgba(148,163,184,.12)}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .nav-links{display:none}.hero-grid,.grid-3,.grid-2,.proof-strip{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.role{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-top:112px}.section-head{display:block}.section-copy{margin-top:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="e57c98dfa4f9de57987563903942e898.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="grid-bg"></div>
+  <div class="noise"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><span class="brand-mark">ND</span><span>SAC Planning Portfolio</span></a>
+      <div class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">SAC Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#proof">Proof</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="mailto:nehadurgadmath12@gmail.com">Contact Neha</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Melbourne based · SAP Analytics Cloud Planning</div>
+            <h1>Neha Durgadmath<br><span class="grad">SAC Planning & Analytics</span></h1>
+            <p class="hero-text">
+              I build planning dashboards that connect <strong>budgeting, forecasting, variance analysis, and business storytelling</strong>. My background combines data science, Power BI, forecasting research, and hands-on SAP Analytics Cloud projects.
+            </p>
+            <div class="chips">
+              <span class="chip cyan">SAC Planning Models</span>
+              <span class="chip violet">Stories & Dashboards</span>
+              <span class="chip green">Data Actions</span>
+              <span class="chip">Budget vs Actual</span>
+              <span class="chip">Forecasting</span>
+            </div>
+            <div class="actions">
+              <a href="#projects" class="btn primary">View SAC Projects →</a>
+              <a href="#experience" class="btn">Experience</a>
+              <a href="mailto:nehadurgadmath12@gmail.com" class="btn">Email Me</a>
+            </div>
+          </div>
+          <div class="hero-card reveal">
+            <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="terminal">
+              <div><span class="k">profile.role</span> = <span class="v">"SAC Planning Analyst"</span></div>
+              <div><span class="k">core.focus</span> = <span class="v">[Budgeting, Forecasting, Variance]</span></div>
+              <div><span class="k">sac.objects</span> = <span class="v">[Models, Stories, Data Actions]</span></div>
+              <div><span class="k">business.logic</span> = <span class="v">Actual vs Budget vs Forecast</span></div>
+              <div><span class="k">project.evidence</span> = <span class="g">4 SAC dashboards built</span></div>
+              <div><span class="k">strength</span> = <span class="g">Fast learner + strong analytics base</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="metrics reveal">
+          <div class="metric"><b>4</b><span>SAC Planning Projects</span></div>
+          <div class="metric"><b>32</b><span>Tech Companies Forecasted</span></div>
+          <div class="metric"><b>107</b><span>Australian SA4 Regions</span></div>
+          <div class="metric"><b>88.78%</b><span>Model Accuracy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">SAC Planning Capability</div>
+            <h2>What I can build in <span class="grad">SAP Analytics Cloud</span></h2>
+          </div>
+          <p class="section-copy">Focused on the practical building blocks used in budgeting and planning roles: planning models, versions, stories, calculated measures, and data actions.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="tagline">Planning Foundation</div>
+            <h3>Models, Versions & Measures</h3>
+            <p>Creating structured planning models with dimensions such as Time, Department, Product, Region, and Version.</p>
+            <ul class="clean">
+              <li>Actual, Budget, Forecast versions</li>
+              <li>Revenue, cost, profit and amount measures</li>
+              <li>Calculated measures and planning logic</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <div class="tagline">Business Reporting</div>
+            <h3>Stories & Executive Dashboards</h3>
+            <p>Building SAC Stories that communicate performance, trends, and planning gaps clearly to business stakeholders.</p>
+            <ul class="clean">
+              <li>Budget vs Actual reporting</li>
+              <li>Forecast trend analysis</li>
+              <li>Pareto, variance, and category dashboards</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <div class="tagline">Planning Automation</div>
+            <h3>Data Actions & Distribution</h3>
+            <p>Applying planning actions to automate repetitive calculations and distribute values across periods or departments.</p>
+            <ul class="clean">
+              <li>Basic Distribution</li>
+              <li>Scenario-based planning</li>
+              <li>Department and product-level allocation logic</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card reveal" style="margin-top:18px">
+          <div class="tagline">Core Skill Stack</div>
+          <div class="skills">
+            <span class="skill hot">SAP Analytics Cloud</span>
+            <span class="skill hot">SAC Planning</span>
+            <span class="skill hot">Planning Models</span>
+            <span class="skill hot">Stories</span>
+            <span class="skill hot">Data Actions</span>
+            <span class="skill hot">Basic Distribution</span>
+            <span class="skill">Actual vs Budget</span>
+            <span class="skill">Forecasting</span>
+            <span class="skill">Variance Analysis</span>
+            <span class="skill">Driver-Based Planning</span>
+            <span class="skill">Power BI</span>
+            <span class="skill">Tableau</span>
+            <span class="skill">Excel</span>
+            <span class="skill">SQL</span>
+            <span class="skill">Python</span>
+            <span class="skill">R</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Project Evidence</div>
+            <h2>Focused <span class="grad">SAC Planning Projects</span></h2>
+          </div>
+          <p class="section-copy">These projects show how I apply SAC Planning concepts to real datasets and business planning scenarios.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card project-card reveal">
+            <div>
+              <div class="project-number">PROJECT 01</div>
+              <h3>Tech Revenue Planning & Forecasting Dashboard</h3>
+              <p>Converted published forecasting research into a live SAC Planning dashboard covering 32 global technology companies from 2018 to 2029.</p>
+              <ul class="clean">
+                <li>Built planning model with Actual, Budget, and Forecast versions</li>
+                <li>Created executive Stories for revenue trends and growth segmentation</li>
+                <li>Added calculated measures for variance and performance comparison</li>
+              </ul>
+            </div>
+            <div class="project-meta"><span class="mini cyan">SAC Story</span><span class="mini green">Forecasting</span><span class="mini">Variance</span><span class="mini">Published Research</span></div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div>
+              <div class="project-number">PROJECT 02</div>
+              <h3>Australian Cultural Diversity Planning Dashboard</h3>
+              <p>Built an SAC dashboard using 107 Australian SA4 regions to analyse cultural, demographic, housing, income, and planning indicators.</p>
+              <ul class="clean">
+                <li>Created regional comparison Stories with calculated indicators</li>
+                <li>Analysed income, mortgage, rent, diversity, and employment patterns</li>
+                <li>Translated research data into planning-ready business insights</li>
+              </ul>
+            </div>
+            <div class="project-meta"><span class="mini cyan">107 SA4 Regions</span><span class="mini green">Scenario Analysis</span><span class="mini">Economic Indicators</span></div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div>
+              <div class="project-number">PROJECT 03</div>
+              <h3>XYZ Corporation Budget Planning & Control Center</h3>
+              <p>Created an enterprise-style planning control center for six departments: HR, IT, Finance, Sales, Operations, and Consulting.</p>
+              <ul class="clean">
+                <li>Designed Budget, Actual, and Forecast planning versions</li>
+                <li>Built departmental variance analysis and planning tables</li>
+                <li>Used Data Actions and Basic Distribution for planning workflows</li>
+              </ul>
+            </div>
+            <div class="project-meta"><span class="mini cyan">Data Actions</span><span class="mini green">Basic Distribution</span><span class="mini">Departments</span></div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div>
+              <div class="project-number">PROJECT 04</div>
+              <h3>Retail Budget vs Actual Performance Dashboard</h3>
+              <p>Built a retail planning dashboard inspired by store operations, comparing performance against budget across products, categories, and time.</p>
+              <ul class="clean">
+                <li>Tracked planned vs actual performance with variance indicators</li>
+                <li>Built product and department-level dashboard views</li>
+                <li>Created what-if planning logic for operational performance</li>
+              </ul>
+            </div>
+            <div class="project-meta"><span class="mini cyan">Retail Planning</span><span class="mini green">Budget vs Actual</span><span class="mini">What-if</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Professional Background</div>
+            <h2>Experience aligned with <span class="grad">planning & analytics</span></h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="role reveal">
+            <div class="role-date">Mar 2024 — Present</div>
+            <div>
+              <h3>AI Model Trainer & Data Scientist</h3>
+              <div class="org">Outlier AI · Melbourne</div>
+              <ul class="clean">
+                <li>Write and evaluate prompts across data science, SQL, forecasting, budgeting, and business analytics tasks.</li>
+                <li>Assess AI-generated outputs for accuracy, business logic, reasoning quality, and clarity.</li>
+                <li>Review responses involving planning concepts such as forecast logic, variance analysis, and reporting workflows.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="role reveal">
+            <div class="role-date">Oct 2024 — Present</div>
+            <div>
+              <h3>Digital, Tech & Service Desk Supervisor</h3>
+              <div class="org">Woolworths Group / BIG W · Melbourne</div>
+              <ul class="clean">
+                <li>Review weekly operational and sales reports to track performance, identify gaps, and support process improvements.</li>
+                <li>Work with fulfilment and service operations data in a high-volume retail environment.</li>
+                <li>Use retail experience to create practical budget vs actual planning dashboard concepts.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="role reveal">
+            <div class="role-date">Jul 2023 — Apr 2024</div>
+            <div>
+              <h3>Data Scientist | Research & Analytics</h3>
+              <div class="org">Cultural Infusion · Melbourne</div>
+              <ul class="clean">
+                <li>Built forecasting models and executive dashboards using demographic, economic, and cultural datasets.</li>
+                <li>Published research on 107 Australian SA4 regions and converted the analysis into a SAC dashboard.</li>
+                <li>Published technology revenue forecasting research and transformed it into a SAC Planning dashboard.</li>
+                <li>Applied planning concepts including forecasting, scenario analysis, variance comparison, and stakeholder reporting.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="role reveal">
+            <div class="role-date">Jun 2020 — Jul 2022</div>
+            <div>
+              <h3>Co-Founder & CEO</h3>
+              <div class="org">Offside Media · Bangalore</div>
+              <ul class="clean">
+                <li>Managed client relationships, project delivery, digital strategy, and commercial outcomes.</li>
+                <li>Built business-facing dashboards and reporting workflows to improve decision-making.</li>
+                <li>Led teams across content, design, marketing, analytics, and client operations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Why this profile fits SAC Planning</div>
+            <h2>Data science foundation + <span class="grad">planning delivery mindset</span></h2>
+          </div>
+        </div>
+        <div class="proof-strip reveal">
+          <div class="proof"><b>Forecasting</b><span>Built predictive models and forecast dashboards using Python, R, Power BI, and SAC.</span></div>
+          <div class="proof"><b>Planning Logic</b><span>Hands-on with Actual, Budget, Forecast, variance, basic distribution, and scenario analysis.</span></div>
+          <div class="proof"><b>Business Communication</b><span>Experience converting complex analytics into executive-ready insights and stakeholder stories.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow" style="justify-content:center">Available for SAC Planning / Analytics Roles</div>
+          <h2>Let’s build better planning dashboards.</h2>
+          <p>Melbourne based analytics professional focused on SAP Analytics Cloud Planning, forecasting, budgeting, and business intelligence.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="btn primary" href="mailto:nehadurgadmath12@gmail.com">Email Neha</a>
+            <a class="btn" href="https://www.linkedin.com/in/neha-durgadmath/" target="_blank">LinkedIn</a>
+            <a class="btn" href="https://github.com/NehaDurgadmath" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Neha Durgadmath · SAP Analytics Cloud Planning Portfolio · Melbourne, Australia
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('show'); }
+      });
+    }, { threshold: .14 });
+    revealEls.forEach(el => io.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+  </script>
+</body>
+</html>
